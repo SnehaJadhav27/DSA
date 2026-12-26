@@ -1,0 +1,74 @@
+class Solution {
+public:
+    bool valid(int i,int j,int n,int m){
+        if(i<0 || i>=n || j<0 || j>=m){
+            return false;
+        }
+        return true;
+    }
+
+    int orangesRotting(vector<vector<int>>& grid) {
+
+        int n=grid.size();
+        int m=grid[0].size();
+        
+        queue<pair<int,int>> q;
+
+        int fresh=0;
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(grid[i][j]==2){
+                    q.push({i,j});
+                }
+                else if(grid[i][j]==1){
+                    fresh++;
+                }
+            }
+        }
+
+        int time=0;
+
+        int x[4]={-1,1,0,0};
+        int y[4]={0,0,-1,1};
+
+        while(!q.empty() && fresh>0){
+
+            int size=q.size();
+            
+            for(int i=0;i<size;i++){
+
+               int row=q.front().first;
+               int col=q.front().second;
+
+               q.pop();
+
+               for(int k=0;k<4;k++){
+                  int newRow=row+x[k];
+                  int newCol=col+y[k];
+            
+                  if(valid(newRow,newCol,n,m) && grid[newRow][newCol]==1){
+
+                    grid[newRow][newCol]=2;
+
+                    q.push({newRow,newCol});
+
+                    fresh--;
+
+                  }
+
+                }
+ 
+            }
+
+            time++;
+
+        }
+
+        if(fresh>0){
+            return -1;
+        }
+        
+        return time;
+    }
+};
